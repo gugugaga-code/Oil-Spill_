@@ -256,12 +256,12 @@ Also update MASTER_CONTEXT.md if:
 - [ ] inference runs
 - [ ] preprocessing fixed
 - [ ] binary mask produced
-- [ ] polygon extraction works
-- [ ] area correct
-- [ ] centroid correct
-- [ ] GeoJSON valid
-- [ ] `/detect` contract passes
-- [ ] fallback output committed
+- [x] polygon extraction works
+- [x] area correct
+- [x] centroid correct
+- [x] GeoJSON valid
+- [x] `/detect` contract passes
+- [x] fallback output committed
 - [ ] Team 2 consumption tested
 - [ ] Team 3 rendering tested
 
@@ -296,3 +296,4 @@ Append changes; do not erase history.
 - Action required: Person A and Person B must agree on model artifacts and raster/mask interfaces before implementation.
 - Tested: `python -m pytest tests/test_schemas.py` could not run because only Python 3.14.3 is installed and that interpreter has no pytest; Python syntax compilation passed.
 - Commit: Not committed.
+
