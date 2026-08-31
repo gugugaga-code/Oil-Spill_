@@ -297,3 +297,4 @@ Append changes; do not erase history.
 - Tested: `python -m pytest tests/test_schemas.py` could not run because only Python 3.14.3 is installed and that interpreter has no pytest; Python syntax compilation passed.
 - Commit: Not committed.
 
+
