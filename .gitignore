@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*
+!data/README.md
+models/*
+!models/README.md
+outputs/*
+!outputs/.gitkeep
+*.tif
+*.tiff
+*.7z
+*.pth
+*.pt

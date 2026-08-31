@@ -1,0 +1,12 @@
+numpy
+rasterio
+shapely
+pyproj
+geopandas
+torch
+torchvision
+segmentation-models-pytorch
+fastapi
+uvicorn
+pydantic
+pytest
