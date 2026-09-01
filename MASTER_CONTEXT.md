@@ -208,6 +208,9 @@ Team 3 is the integration owner, but may not silently change another team's cont
 
 ### `/detect` response
 
+`spill_geojson.geometry.type` may be `Polygon` or `MultiPolygon` so disconnected
+spill regions are preserved without changing the surrounding response structure.
+
 ```json
 {
   "incident_id": "INC001",
@@ -665,3 +668,31 @@ AND:
 - no team must manually transform another team's output during demo;
 - all displayed claims use careful forensic/risk language.
 
+---
+
+## DECISION LOG
+
+### D-001 — Preserve disconnected detections as Polygon or MultiPolygon
+- Status: APPROVED
+- Date: 2026-09-02
+- Reason: A binary spill mask may contain multiple disconnected valid regions, which cannot be represented correctly by a single GeoJSON Polygon.
+- Affected teams: Teams 1, 2, and 3
+- Contract/API impact: LOW — `spill_geojson` remains a GeoJSON Feature in the existing `/detect` response; only `geometry.type` is broadened from `Polygon` to `Polygon` or `MultiPolygon`.
+
+---
+
+## CHANGE LOG
+
+### 2026-09-02 — MVP `/detect` upload endpoint implemented
+- Changed by: Team 1
+- Files changed:
+  - backend/main.py
+  - requirements.txt
+  - tests/test_api.py
+- What changed: Added multipart `POST /detect` for georeferenced two-band SAR GeoTIFF uploads, optional caller incident IDs, stateless UUID-based fallback IDs, current UTC detection time, final Team 1 inference orchestration, and controlled validation/no-spill errors.
+- Why: Expose the completed Team 1 pipeline through the existing shared DetectResponse contract for Team 2 consumption.
+- Contract impact: NONE — response keys and GeoJSON conventions are unchanged.
+- Other teams affected: Team 2 may POST `multipart/form-data` with `file` and optional `incident_id`; Team 3 may consume the same response.
+- Action required: Consumers should handle HTTP 422 `no_spill_detected` without expecting fabricated geometry.
+- Tested: Full repository suite passed; real Oil/00109 upload returned HTTP 200 and the previously verified 3-component MultiPolygon response.
+- Commit: Not committed.

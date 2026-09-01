@@ -7,10 +7,10 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator
 
 
-class PolygonGeometry(BaseModel):
-    """GeoJSON Polygon geometry without implementing geometry operations."""
+class SpillGeometry(BaseModel):
+    """GeoJSON Polygon or MultiPolygon geometry for detected spill regions."""
 
-    type: Literal["Polygon"]
+    type: Literal["Polygon", "MultiPolygon"]
     coordinates: list[Any]
 
 
@@ -18,7 +18,7 @@ class SpillFeature(BaseModel):
     """GeoJSON Feature containing the detected spill polygon."""
 
     type: Literal["Feature"]
-    geometry: PolygonGeometry
+    geometry: SpillGeometry
     properties: dict[str, Any]
 
 

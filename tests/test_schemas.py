@@ -77,3 +77,15 @@ def test_non_polygon_geometry_rejected(valid_payload: dict) -> None:
     payload["spill_geojson"]["geometry"]["type"] = "Point"
     payload["spill_geojson"]["geometry"]["coordinates"] = [74.81, 12.51]
     assert_invalid(payload)
+
+
+def test_multipolygon_geometry_accepted(valid_payload: dict) -> None:
+    payload = deepcopy(valid_payload)
+    payload["spill_geojson"]["geometry"] = {
+        "type": "MultiPolygon",
+        "coordinates": [],
+    }
+
+    response = DetectResponse.model_validate(payload)
+
+    assert response.spill_geojson.geometry.type == "MultiPolygon"
